@@ -6,8 +6,10 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use IRPayment\DTO\VerificationValueObject;
 use IRPayment\Facades\IRPayment;
 use IRPayment\Repositories\PaymentRepository;
+use Throwable;
 
 class PaykanPaymentController extends Controller
 {
@@ -35,6 +37,10 @@ class PaykanPaymentController extends Controller
 
         $payment = $paymentRepo->findByAuthorityKey($authorityKey);
 
+        if ($request->string('status')->toString() !== 'CONFIRMED') {
+            return $this->handleCanceledPayment($payment);
+        }
+
         $credentials = [
             'order_id' => $request->input('order_id'),
             'tracking_code' => $request->input('tracking_code'),
@@ -43,8 +49,20 @@ class PaykanPaymentController extends Controller
             'hashed_card_no' => $request->input('hashed_card_no'),
         ];
 
-        $verification = IRPayment::driver('paykan')
-            ->verify($payment->amount, $credentials);
+        try {
+            $verification = IRPayment::driver('paykan')
+                ->verify($payment->amount, $credentials);
+        } catch (Throwable $exception) {
+            $verification = new VerificationValueObject(
+                code: $exception->getCode() ?: -1,
+                referenceId: null,
+                message: $exception->getMessage(),
+                cardHash: null,
+                cardMask: null,
+            );
+
+            return $this->handleFailedPayment($payment, $verification);
+        }
 
         if ($verification->isFailed()) {
             return $this->handleFailedPayment($payment, $verification);
