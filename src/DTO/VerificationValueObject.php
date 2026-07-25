@@ -6,10 +6,10 @@ class VerificationValueObject
 {
     public function __construct(
         public int $code,
-        public ?int $referenceId,
         public string $message,
-        public ?string $cardHash,
-        public ?string $cardMask
+        public ?int $referenceId=null,
+        public ?string $cardHash=null,
+        public ?string $cardMask=null
     ) {}
 
     public function isSuccess(): bool
