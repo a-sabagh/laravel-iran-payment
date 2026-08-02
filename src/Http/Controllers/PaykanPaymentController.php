@@ -17,6 +17,7 @@ class PaykanPaymentController extends Controller
         // authority key same as reference number
         $authorityKey = $request->safe()->input('ref_num');
 
+        /** @var \IRPayment\Models\Payment $payment */
         $payment = $paymentRepo->findByAuthorityKey($authorityKey);
 
         $status = $request->safe()->input('status');
@@ -28,6 +29,18 @@ class PaykanPaymentController extends Controller
             );
 
             return $this->handleFailedPayment($payment, $verification);
+        }
+
+        if ($payment->completed) {
+            $verification = new VerificationValueObject(
+                code: $payment->code ?? 100,
+                message: __('irpayment::messages.paykan.message.CONFIRMED'),
+                referenceId: $payment->reference_id,
+                cardHash: $payment->card_hash,
+                cardMask: $payment->card_mask,
+            );
+
+            return $this->handleVerifiedPayment($payment, $verification);
         }
 
         $credentials = $request->credentials();

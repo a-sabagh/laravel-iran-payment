@@ -87,4 +87,52 @@ class PaykanPaymentVerifyTest extends TestCase
         Event::assertNotDispatched(PaymentFailed::class);
         Event::assertDispatched(PaymentVerified::class);
     }
+
+    public function test_completed_payment_is_returned_without_calling_driver_verify(): void
+    {
+        Event::fake();
+
+        $order = Order::factory()->create();
+
+        $payment = Payment::factory()
+            ->complete()
+            ->for($order, 'paymentable')
+            ->state([
+                'code' => 100,
+                'reference_id' => 654321,
+                'card_hash' => $cardHash = hash('sha256', '6037991234561234'),
+                'card_mask' => '6037******1234',
+            ])
+            ->create();
+
+        IRPayment::shouldReceive('driver')->never();
+
+        $response = $this->get(route('irpayment.payment.paykan.verify', [
+            'ref_num' => $payment->authority_key,
+            'order_id' => (string) $order->id,
+            'tracking_code' => '654321',
+            'status' => 'CONFIRMED',
+            'card_no' => '6037991234561234',
+            'hashed_card_no' => '6037******1234',
+        ]));
+
+        $payment->refresh();
+
+        $response->assertOk();
+        $response->assertViewIs('irpayment::verify');
+        $response->assertViewHasAll([
+            'payment' => fn (Payment $actualPayment) => $actualPayment->is($payment),
+            'verification' => fn (VerificationValueObject $actualVerification) => $actualVerification->code === 100
+                && $actualVerification->referenceId === 654321
+                && $actualVerification->cardHash === $cardHash
+                && $actualVerification->cardMask === '6037******1234',
+        ]);
+
+        $this->assertSame(PaymentStatus::COMPLETE, $payment->status);
+
+        Http::assertNothingSent();
+
+        Event::assertNotDispatched(PaymentFailed::class);
+        Event::assertDispatched(PaymentVerified::class);
+    }
 }
