@@ -52,15 +52,15 @@ class PaykanDriverVerifyTest extends TestCase
             'order_id' => $order->id,
             'tracking_code' => '123456',
             'ref_num' => '1000005489',
-            'card_no' => '6037991234567890',
-            'hashed_card_no' => '****-****-****-7890',
+            'card_no' => '603799******9302',
+            'hashed_card_no' => '26037C5A897A9EDE9C6A1690C2C77165BB96C9D66C960C2D69651279BC4A9593',
         ]);
 
         $this->assertInstanceOf(VerificationValueObject::class, $responseVO);
         $this->assertSame(100, $responseVO->code);
         $this->assertNotNull($responseVO->message);
-        $this->assertSame('6037991234567890', $responseVO->cardHash);
-        $this->assertSame('****-****-****-7890', $responseVO->cardMask);
+        $this->assertSame('26037C5A897A9EDE9C6A1690C2C77165BB96C9D66C960C2D69651279BC4A9593', $responseVO->cardHash);
+        $this->assertSame('603799******9302', $responseVO->cardMask);
         $this->assertSame(123456, $responseVO->referenceId);
 
         Http::assertSent(function (Request $request) use ($merchantId, $payment, $order) {

@@ -115,8 +115,8 @@ class Paykan implements OnlineChannel, PaymentDriver
         return new VerificationValueObject(
             code: $code,
             message: $message,
-            cardHash: data_get($creadentials, 'card_no'),
-            cardMask: data_get($creadentials, 'hashed_card_no'),
+            cardMask: data_get($creadentials, 'card_no'),
+            cardHash: data_get($creadentials, 'hashed_card_no'),
             referenceId: (int) data_get($creadentials, 'tracking_code'),
         );
     }
