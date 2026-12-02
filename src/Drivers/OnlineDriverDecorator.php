@@ -15,7 +15,7 @@ use IRPayment\Models\Payment;
  * @method request(Payment $payment): array
  * @method config(): \Illuminate\Support\Collection
  * @method channel(): \IRPayment\Enums\PaymentChannel
- * @method verify(Payment $payment): \IRPayment\DTO\VerificationValueObject
+ * @method \IRPayment\DTO\VerificationValueObject verify(int $amount, array $credentials)
  */
 class OnlineDriverDecorator
 {
