@@ -26,4 +26,8 @@ return [
         'description' => 'Pay securely online via the Zarinpal payment gateway.',
     ],
 
+    'zibal' => [
+        'title' => 'Zibal',
+        'description' => 'Pay online via the Zibal payment gateway.',
+    ],
 ];
