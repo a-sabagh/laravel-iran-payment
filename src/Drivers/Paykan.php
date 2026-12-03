@@ -28,7 +28,7 @@ class Paykan implements OnlineChannel, PaymentDriver
      * @see \IRPayment\Tests\PaykanDriverProcessHttpErrorTest
      * @see \IRPayment\Tests\PaykanDriverProcessTest
      */
-    public function process(Payment $payment)
+    public function process(Payment $payment): ProcessResponseValueObject
     {
         $response = $this->request($payment);
 
@@ -82,16 +82,16 @@ class Paykan implements OnlineChannel, PaymentDriver
     }
 
     /** @see \IRPayment\Tests\PaykanDriverVerifyTest */
-    public function verify(int $amount, array $creadentials): VerificationValueObject
+    public function verify(int $amount, array $credentials): VerificationValueObject
     {
         $url = 'https://pgw.paykan.app/api/v1/verify/';
 
         $data = [
             'merchant_id' => $this->config->get('merchant_id'),
-            'order_id' => data_get($creadentials, 'order_id'),
+            'order_id' => data_get($credentials, 'order_id'),
             'amount' => $this->normalizeAmount($amount),
-            'tracking_code' => data_get($creadentials, 'tracking_code'),
-            'ref_num' => data_get($creadentials, 'ref_num'),
+            'tracking_code' => data_get($credentials, 'tracking_code'),
+            'ref_num' => data_get($credentials, 'ref_num'),
         ];
 
         $httpResponse = Http::asJson()->acceptJson()->post($url, $data);
@@ -115,9 +115,9 @@ class Paykan implements OnlineChannel, PaymentDriver
         return new VerificationValueObject(
             code: $code,
             message: $message,
-            cardMask: data_get($creadentials, 'card_no'),
-            cardHash: data_get($creadentials, 'hashed_card_no'),
-            referenceId: (int) data_get($creadentials, 'tracking_code'),
+            referenceId: (int) data_get($credentials, 'tracking_code'),
+            cardHash: data_get($credentials, 'hashed_card_no'),
+            cardMask: data_get($credentials, 'card_no'),
         );
     }
 

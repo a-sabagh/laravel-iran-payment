@@ -1,6 +1,6 @@
 <?php
 
-namespace IRPayment\Enums;
+namespace IRPayment\Enums\Zarinpal;
 
 enum ZarinpalVerificationStatus: string
 {

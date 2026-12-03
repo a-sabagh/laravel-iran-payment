@@ -6,7 +6,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use IRPayment\Enums\ZarinpalVerificationStatus;
+use IRPayment\Enums\Zarinpal\ZarinpalVerificationStatus;
 use IRPayment\Facades\IRPayment;
 use IRPayment\Repositories\PaymentRepository;
 

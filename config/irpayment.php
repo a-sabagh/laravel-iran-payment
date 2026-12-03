@@ -41,6 +41,12 @@ return [
             'merchant_id' => env('IRPAYMENT_PAYKAN_MERCHANT_ID', ''),
             'currency' => 'IRT',
         ],
+        'zibal' => [
+            'active' => env('IRPAYMENT_ZIBAL_ACTIVE', 0),
+            'merchant_id' => env('IRPAYMENT_ZIBAL_MERCHANT_ID', ''),
+            'base_url' => env('IRPAYMENT_ZIBAL_BASE_URL', 'https://gateway.zibal.ir'),
+            'currency' => 'IRR',
+        ],
         'card_transfer' => [
             'active' => env('IRPAYMENT_CARD_TRANSFER_ACTIVE', 1),
             'currency' => 'IRT',

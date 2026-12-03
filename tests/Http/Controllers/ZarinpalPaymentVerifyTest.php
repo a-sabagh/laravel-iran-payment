@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\MessageBag;
 use IRPayment\DTO\VerificationValueObject;
 use IRPayment\Enums\PaymentStatus;
-use IRPayment\Enums\ZarinpalVerificationStatus;
+use IRPayment\Enums\Zarinpal\ZarinpalVerificationStatus;
 use IRPayment\Events\PaymentCanceled;
 use IRPayment\Events\PaymentFailed;
 use IRPayment\Events\PaymentVerified;

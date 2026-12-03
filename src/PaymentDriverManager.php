@@ -12,6 +12,7 @@ use IRPayment\Drivers\OnlineDriverDecorator;
 use IRPayment\Drivers\Paykan;
 use IRPayment\Drivers\Payping;
 use IRPayment\Drivers\Zarinpal;
+use IRPayment\Drivers\Zibal;
 
 class PaymentDriverManager extends Manager implements Factory
 {
@@ -75,6 +76,18 @@ class PaymentDriverManager extends Manager implements Factory
         $config = collect($this->config->get('irpayment.drivers.paykan', []));
 
         return resolve(Paykan::class, ['config' => $config]);
+    }
+
+    /**
+     * Create the Zibal driver using its configured settings.
+     *
+     * @see \IRPayment\Tests\Http\Controllers\ZibalPaymentVerifyTest
+     */
+    public function createZibalDriver(): PaymentDriver
+    {
+        $config = collect($this->config->get('irpayment.drivers.zibal', []));
+
+        return resolve(Zibal::class, ['config' => $config]);
     }
 
     /**

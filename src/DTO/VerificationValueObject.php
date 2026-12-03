@@ -5,11 +5,12 @@ namespace IRPayment\DTO;
 class VerificationValueObject
 {
     public function __construct(
-        public int $code,
+        public ?int $code,
         public string $message,
         public ?int $referenceId=null,
         public ?string $cardHash=null,
-        public ?string $cardMask=null
+        public ?string $cardMask=null,
+        public ?int $gatewayStatus = null,
     ) {}
 
     public function isSuccess(): bool

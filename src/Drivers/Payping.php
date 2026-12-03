@@ -24,7 +24,7 @@ class Payping implements OnlineChannel, PaymentDriver
     }
 
     /** @see \IRPayment\Tests\PaymentPaypingProcessTest */
-    public function process(Payment $payment)
+    public function process(Payment $payment): ProcessResponseValueObject
     {
         $paymentCode = $this->pay($payment);
 
@@ -69,12 +69,12 @@ class Payping implements OnlineChannel, PaymentDriver
         return $response['paymentCode'];
     }
 
-    public function verify(int $amount, array $creadentials): VerificationValueObject
+    public function verify(int $amount, array $credentials): VerificationValueObject
     {
         [
             'client_ref_id' => $paymentRefId,
             'payment_code' => $paymentCode,
-        ] = $creadentials;
+        ] = $credentials;
 
         $url = 'https://api.zarinpal.com/pg/v4/payment/verify.json';
 
